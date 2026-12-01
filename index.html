@@ -1083,16 +1083,6 @@
                         <h3>🎤 Justin Bieber Vibes</h3>
                         <p>Click to play your favorite Bieber songs! 🎧</p>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('Anyone', 'Justin Bieber', 'https://www.youtube.com/watch?v=rnU8v2G5BWE')">
-                        <div style="display: flex; align-items: center; flex-grow: 1;">
-                            <span class="track-emoji">💑</span>
-                            <div class="track-info">
-                                <div class="track-title">Anyone</div>
-                                <div class="track-artist">Justin Bieber</div>
-                            </div>
-                        </div>
-                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
-                    </div>
                     <div class="playlist-track" onclick="playTrack('Love Me', 'Justin Bieber', 'https://www.youtube.com/watch?v=OI-PHMK2jm0')">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">💕</span>
@@ -1552,14 +1542,13 @@
         }
 
         const audioUrls = {
-            'Anyone': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-            'Love Me': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
-            'One Less Lonely Girl': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
-            'As Long As You Love Me': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
-            'What Do You Mean?': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
-            'Mistletoe': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
-            'Baby': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
-            'Purpose': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3'
+            'Love Me': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+            'One Less Lonely Girl': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+            'As Long As You Love Me': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+            'What Do You Mean?': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+            'Mistletoe': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+            'Baby': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+            'Purpose': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3'
         };
 
         let currentTrack = '';
@@ -1574,16 +1563,37 @@
             audio.load();
             audio.play().catch(e => console.log("Audio play error:", e));
             
-            document.getElementById("playerTitle").textContent = title;
-            document.getElementById("playerArtist").textContent = artist;
-            document.getElementById("playPauseBtn").textContent = "⏸";
-            
-            document.getElementById("playerModal").classList.add("active");
-            document.getElementById("playerContainer").classList.add("active");
-            
             isPlaying = true;
             updateProgressBar();
             createConfetti();
+            
+            // Show brief notification instead of modal
+            showMusicNotification(title, artist);
+        }
+
+        function showMusicNotification(title, artist) {
+            const notification = document.createElement("div");
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 50px;
+                font-weight: bold;
+                z-index: 1000;
+                animation: slideIn 0.5s ease-out;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                font-size: 1em;
+            `;
+            notification.textContent = `🎵 Now playing: ${title}`;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = "slideOut 0.5s ease-out forwards";
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
         }
 
         function togglePlay() {
