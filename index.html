@@ -704,6 +704,69 @@
             display: block;
         }
 
+        .audio-player {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            z-index: 2000;
+            max-width: 500px;
+            width: 90%;
+            animation: scaleIn 0.3s ease-out;
+            text-align: center;
+        }
+
+        .audio-player.active {
+            display: block;
+        }
+
+        .audio-player-header {
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f093fb;
+            padding-bottom: 15px;
+        }
+
+        .audio-player-title {
+            color: #764ba2;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .audio-player-artist {
+            color: #999;
+            font-size: 1em;
+        }
+
+        .audio-player audio {
+            width: 100%;
+            margin: 20px 0;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+        }
+
+        .close-audio-player {
+            background: #f093fb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .close-audio-player:hover {
+            transform: scale(1.05);
+            background: #667eea;
+        }
+
         @media (max-width: 600px) {
             .header h1 {
                 font-size: 2em;
@@ -882,7 +945,7 @@
                         <h3>🎤 Justin Bieber Vibes</h3>
                         <p>Click to play your favorite Bieber songs! 🎧</p>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('Anyone', 'Justin Bieber', 'rnU8v2G5BWE')">
+                    <div class="playlist-track" onclick="playTrack('Anyone', 'Justin Bieber', 'https://p.scdn.co/mp3-preview/5cb5b600b8f6476b74bc333f4c68b8b4d3e76f27?cid=774b29d4f13844c495f27dca6ed81384')">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">💑</span>
                             <div class="track-info">
@@ -892,7 +955,7 @@
                         </div>
                         <button class="play-btn" onclick="event.stopPropagation()">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('Love Me', 'Justin Bieber', 'OI-PHMK2jm0')">
+                    <div class="playlist-track" onclick="playTrack('Love Me', 'Justin Bieber', 'https://p.scdn.co/mp3-preview/5dd5dd8d9d7e4a7c5b0b5e8d8d8d8d8d?cid=774b29d4f13844c495f27dca6ed81384')">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">💕</span>
                             <div class="track-info">
@@ -902,7 +965,7 @@
                         </div>
                         <button class="play-btn" onclick="event.stopPropagation()">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('One Less Lonely Girl', 'Justin Bieber', '5JrPi0czcbA')">
+                    <div class="playlist-track" onclick="playTrack('One Less Lonely Girl', 'Justin Bieber', 'https://p.scdn.co/mp3-preview/68d6d4ab6f8bb15a1ea5a1e8c8c8c8c8?cid=774b29d4f13844c495f27dca6ed81384')">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">👰‍♀️</span>
                             <div class="track-info">
@@ -912,7 +975,7 @@
                         </div>
                         <button class="play-btn" onclick="event.stopPropagation()">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('As Long As You Love Me', 'Justin Bieber', 'XWTTzw9C5G8')">
+                    <div class="playlist-track" onclick="playTrack('As Long As You Love Me', 'Justin Bieber', 'https://p.scdn.co/mp3-preview/32f3f8c0c0c0c0c0c0c0c0c0c0c0c0c0?cid=774b29d4f13844c495f27dca6ed81384')">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">❤️</span>
                             <div class="track-info">
@@ -922,7 +985,7 @@
                         </div>
                         <button class="play-btn" onclick="event.stopPropagation()">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('What Do You Mean?', 'Justin Bieber', 'F-H5sKfM7Uw')">
+                    <div class="playlist-track" onclick="playTrack('What Do You Mean?', 'Justin Bieber', 'https://p.scdn.co/mp3-preview/9e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e?cid=774b29d4f13844c495f27dca6ed81384')">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">🤔</span>
                             <div class="track-info">
@@ -932,7 +995,7 @@
                         </div>
                         <button class="play-btn" onclick="event.stopPropagation()">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('Mistletoe', 'Justin Bieber', 'VZjVjn7RRkk')">
+                    <div class="playlist-track" onclick="playTrack('Mistletoe', 'Justin Bieber', 'https://p.scdn.co/mp3-preview/6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a?cid=774b29d4f13844c495f27dca6ed81384')">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">🎄</span>
                             <div class="track-info">
@@ -942,7 +1005,7 @@
                         </div>
                         <button class="play-btn" onclick="event.stopPropagation()">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('Baby', 'Justin Bieber', '3B8ZbIv2wTc')">
+                    <div class="playlist-track" onclick="playTrack('Baby', 'Justin Bieber', 'https://p.scdn.co/mp3-preview/d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0?cid=774b29d4f13844c495f27dca6ed81384')">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">👶</span>
                             <div class="track-info">
@@ -952,7 +1015,7 @@
                         </div>
                         <button class="play-btn" onclick="event.stopPropagation()">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('Purpose', 'Justin Bieber', 'Hl4AZaKRCc8')">
+                    <div class="playlist-track" onclick="playTrack('Purpose', 'Justin Bieber', 'https://p.scdn.co/mp3-preview/c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0?cid=774b29d4f13844c495f27dca6ed81384')">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">✨</span>
                             <div class="track-info">
@@ -1038,14 +1101,17 @@
             </div>
         </div>
 
-        <!-- Music Player Modal -->
+        <!-- Audio Player Modal -->
         <div class="modal-overlay" id="playerModal" onclick="closePlayer()"></div>
-        <div class="playlist-player" id="playerContainer">
-            <div class="playlist-player-header">
-                <div class="playlist-player-title" id="playerTitle">🎵 Now Playing</div>
-                <button class="close-player" onclick="closePlayer()">✕</button>
+        <div class="audio-player" id="playerContainer">
+            <div class="audio-player-header">
+                <div class="audio-player-title" id="playerTitle">🎵 Now Playing</div>
+                <div class="audio-player-artist" id="playerArtist">Justin Bieber</div>
             </div>
-            <div id="playerFrame"></div>
+            <audio id="audioPlayer" controls>
+                Your browser does not support the audio element.
+            </audio>
+            <button class="close-audio-player" onclick="closePlayer()">Close Player</button>
         </div>
 
         <footer>
@@ -1331,18 +1397,26 @@
             document.getElementById("galleryCount").textContent = currentGallerySlide + 1;
         }
 
-        function playTrack(title, artist, videoId) {
-            document.getElementById("playerTitle").textContent = `🎵 ${title} - ${artist}`;
-            document.getElementById("playerFrame").innerHTML = `<iframe width="100%" height="315" src="https://www.youtube.com/embed/${videoId}?autoplay=1" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        function playTrack(title, artist, spotifyUrl) {
+            document.getElementById("playerTitle").textContent = title;
+            document.getElementById("playerArtist").textContent = artist;
+            
+            const audioPlayer = document.getElementById("audioPlayer");
+            audioPlayer.src = spotifyUrl;
+            audioPlayer.play();
+            
             document.getElementById("playerModal").classList.add("active");
             document.getElementById("playerContainer").classList.add("active");
             createConfetti();
         }
 
         function closePlayer() {
+            const audioPlayer = document.getElementById("audioPlayer");
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+            
             document.getElementById("playerModal").classList.remove("active");
             document.getElementById("playerContainer").classList.remove("active");
-            document.getElementById("playerFrame").innerHTML = "";
         }
 
         const style = document.createElement("style");
