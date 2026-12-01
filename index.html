@@ -1255,7 +1255,7 @@
         <iframe 
             id="backgroundMusicIframe"
             style="display: none; width: 0; height: 0; border: none; visibility: hidden;"
-            src="https://www.youtube.com/embed/RB-RcX5DS5A?autoplay=1&mute=0&controls=0&modestbranding=1&rel=0&fs=0&playsinline=1"
+            src="https://www.youtube.com/embed/RB-RcX5DS5A?controls=0&modestbranding=1&rel=0&fs=0&playsinline=1"
             allow="autoplay; encrypted-media"
             loading="lazy"
         ></iframe>
@@ -1362,6 +1362,7 @@
 
         function nextQuestion() {
             if (selectedAnswer !== null) {
+                playBackgroundMusic();
                 answeredQuestions.add(currentQuestion);
                 createConfetti();
 
@@ -1375,6 +1376,7 @@
         }
 
         function skipQuestion() {
+            playBackgroundMusic();
             if (currentQuestion < quizQuestions.length - 1) {
                 currentQuestion++;
                 displayQuestion();
@@ -1582,12 +1584,22 @@
 
         let currentTrack = '';
         let isPlaying = false;
-        let backgroundMusicPlaying = true;
+        let backgroundMusicPlaying = false;
+
+        function playBackgroundMusic() {
+            const bgMusic = document.getElementById("backgroundMusicIframe");
+            if (bgMusic && !backgroundMusicPlaying) {
+                bgMusic.style.display = 'none';
+                bgMusic.src = bgMusic.src + '&autoplay=1';
+                backgroundMusicPlaying = true;
+            }
+        }
 
         function stopBackgroundMusic() {
             const bgMusic = document.getElementById("backgroundMusicIframe");
             if (bgMusic) {
                 bgMusic.style.display = 'none';
+                bgMusic.src = bgMusic.src.replace('&autoplay=1', '');
                 backgroundMusicPlaying = false;
             }
         }
