@@ -1044,23 +1044,23 @@
                 <div class="gallery-container">
                     <div class="gallery-slider">
                         <div class="gallery-slide active">
-                            <div class="slide-emoji">💑</div>
+                            <img src="us 2.jpeg" alt="Us Together" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
                             <div class="slide-caption">Our Love Story Begins - March 13, 2017</div>
                         </div>
                         <div class="gallery-slide">
-                            <div class="slide-emoji">👶</div>
+                            <img src="madi.jpeg" alt="Madi - Our First Dream" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
                             <div class="slide-caption">Baby Madi - Our First Dream</div>
                         </div>
                         <div class="gallery-slide">
-                            <div class="slide-emoji">👨‍👩‍👦</div>
+                            <img src="khail.jpeg" alt="Khail - Our Miracle" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
                             <div class="slide-caption">Khail Arrives - Our 2021 Miracle</div>
                         </div>
                         <div class="gallery-slide">
-                            <div class="slide-emoji">💑👶👧👦</div>
+                            <img src="4 of us.jpeg" alt="Our Growing Family" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
                             <div class="slide-caption">Our Growing Family - Three Beautiful Hearts</div>
                         </div>
                         <div class="gallery-slide">
-                            <div class="slide-emoji">👨‍👩‍👧‍👦</div>
+                            <img src="mikayla's ultz.jpg" alt="Mikayla Coming Soon" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
                             <div class="slide-caption">Welcoming Mikayla - March 2027</div>
                         </div>
                     </div>
@@ -1553,13 +1553,13 @@
 
         const audioUrls = {
             'Anyone': 'KIK3azN4w34',
-            'Love Me': 'OI-PHMK2jm0',
-            'One Less Lonely Girl': '5JrPi0czcbA',
-            'As Long As You Love Me': 'XWTTzw9C5G8',
-            'What Do You Mean?': 'F-H5sKfM7Uw',
-            'Mistletoe': 'VZjVjn7RRkk',
-            'Baby': '3B8ZbIv2wTc',
-            'Purpose': 'Hl4AZaKRCc8'
+            'Love Me': 'qdDVtFvJwUc',
+            'One Less Lonely Girl': 'LXUSaVw3Mvk',
+            'As Long As You Love Me': 'R4em3LKQCAQ',
+            'What Do You Mean?': 'DK_0jXPuIr0',
+            'Mistletoe': 'LUjn3RpkcKY',
+            'Baby': '_jWVFYZF1u4',
+            'Purpose': 'Ca1i6DZC3iY'
         };
 
         let currentTrack = '';
@@ -1607,12 +1607,12 @@
                     <button onclick="document.getElementById('musicPlayerOverlay').remove();" style="background: none; border: none; font-size: 20px; cursor: pointer;">✕</button>
                 </div>
                 <iframe 
+                    id="playerIframe"
                     width="100%" 
                     height="200" 
-                    src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&controls=1&modestbranding=1" 
+                    src="https://www.youtube.com/embed/${videoId}?autoplay=1&controls=1&modestbranding=1&fs=0" 
                     frameborder="0" 
-                    allow="autoplay; encrypted-media" 
-                    allowfullscreen
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" 
                     style="border-radius: 10px;">
                 </iframe>
             `;
