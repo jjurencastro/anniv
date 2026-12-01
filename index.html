@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 2nd Anniversary, Mahal!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            color: #764ba2;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .header .date-info {
+            font-size: 0.95em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Quiz Gate Section */
+        .quiz-gate {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .quiz-gate h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .quiz-gate p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .quiz-container {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(240, 147, 251, 0.1) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 2px solid #f093fb;
+        }
+
+        .quiz-container h3 {
+            color: #764ba2;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+        }
+
+        .question {
+            margin-bottom: 25px;
+        }
+
+        .question p {
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #333;
+            font-size: 1em;
+            text-align: center;
+        }
+
+        .option:hover {
+            border-color: #f093fb;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.3);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            color: white;
+            border-color: #764ba2;
+        }
+
+        .option.correct {
+            background: #90EE90;
+            border-color: #228B22;
+        }
+
+        .option.incorrect {
+            background: #FFB6C6;
+            border-color: #DC143C;
+        }
+
+        .quiz-progress {
+            text-align: center;
+            color: #764ba2;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .quiz-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-family: 'Georgia', serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #764ba2;
+            border: 2px solid #764ba2;
+        }
+
+        .btn-secondary:hover {
+            background: #f5f0ff;
+            transform: translateY(-3px);
+        }
+
+        .quiz-completion {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .quiz-completion h2 {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .quiz-completion p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Surprises Container */
+        .surprises-container {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .surprise-section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(240, 147, 251, 0.05) 100%);
+            border-radius: 15px;
+            border-left: 5px solid #f093fb;
+        }
+
+        .surprise-section h2 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .love-letter {
+            background: linear-gradient(135deg, #fff5ff 0%, #f0e5ff 100%);
+            padding: 25px;
+            border-radius: 15px;
+            line-height: 1.8;
+            font-size: 1.05em;
+            color: #333;
+        }
+
+        .love-letter p {
+            margin-bottom: 15px;
+        }
+
+        .love-letter .signature {
+            text-align: right;
+            margin-top: 20px;
+            font-style: italic;
+            color: #764ba2;
+        }
+
+        .reasons-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .reason-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #f093fb;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        .reason-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(240, 147, 251, 0.3);
+        }
+
+        .love-meter {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .meter-bar {
+            width: 100%;
+            height: 30px;
+            background: #ddd;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+            border: 2px solid #f093fb;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #f093fb 100%);
+            width: 0%;
+            transition: width 2s ease-out;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .compliments-section {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .compliment {
+            font-size: 1.3em;
+            color: #764ba2;
+            font-style: italic;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid #f093fb;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .runaway-button {
+            position: relative;
+            margin: 40px auto;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            width: fit-content;
+            display: block;
+        }
+
+        .runaway-button:hover {
+            transform: translate(50px, -50px);
+        }
+
+        .upcoming-section {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            border: 2px dashed #f093fb;
+        }
+
+        .upcoming-section h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+
+        .upcoming-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            color: white;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2em;
+            animation: fall 3s ease-out forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2em;
+            animation: float-rise 4s ease-out forwards;
+        }
+
+        @keyframes float-rise {
+            to {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .reasons-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>💜 Happy 2nd Anniversary, Mahal! 💜</h1>
+            <p class="subtitle">Our Journey of Dreams, Love & Family</p>
+            <div class="date-info">
+                Our love story began on March 13, 2017 — your birthday, our beginning ✨<br>
+                <strong>Now we're building our forever with Madi & Khail, and welcoming Mikayla in March 2027 👶💕</strong>
+            </div>
+        </div>
+
+        <!-- Quiz Gate -->
+        <div id="quizGate" class="quiz-gate">
+            <h2>A Little Quiz About Our Family Story 💕</h2>
+            <p>
+                Before we celebrate our journey, let's see how well you know our story — from our dreams at the beginning with Madi,
+                to welcoming Khail during the pandemic, and now getting ready for our beautiful Mikayla. Answer these questions to unlock the surprises!
+            </p>
+
+            <div class="quiz-container">
+                <div class="quiz-progress">Question <span id="currentQuestionNum">1</span> of 3</div>
+
+                <div id="quizContent">
+                    <!-- Questions will be inserted here by JavaScript -->
+                </div>
+
+                <div class="quiz-buttons">
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+                    <button class="btn btn-secondary" id="skipBtn" onclick="skipQuestion()">Skip</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Completion Screen -->
+        <div id="quizCompletion" class="quiz-completion hidden">
+            <h2>🎉 Quiz Complete! 🎉</h2>
+            <p>
+                You know our story so well! Now it's time to unlock all the romantic surprises and celebrate 
+                the incredible journey we've built together — through challenges, through joy, and through the 
+                beautiful chaos of family. Here's to us and our forever! 💜💕
+            </p>
+            <button class="btn btn-primary" onclick="unlockSurprises()" style="padding: 15px 50px; font-size: 1.3em;">
+                🎁 Unlock Surprises 🎁
+            </button>
+        </div>
+
+        <!-- Surprises Container (Hidden until quiz completion) -->
+        <div id="surprisesContainer" class="surprises-container hidden">
+            <!-- Love Letter -->
+            <div class="surprise-section">
+                <h2>A Letter From My Heart 💌</h2>
+                <div class="love-letter">
+                    <p>Dear Mahal,</p>
+                    <p>
+                        When we started on March 13, 2017, we had nothing but a dream — a dream to build a beautiful life together,
+                        to create a family, and to provide for the daughter we dreamed of. We were young, full of hope, and armed
+                        with nothing but love and determination.
+                    </p>
+                    <p>
+                        Then 2021 came, right after everything stopped. The world was uncertain, but we were blessed with our beautiful
+                        Khail. He came into our lives when we needed him most, a reminder that even in chaos, love creates miracles.
+                        Becoming parents together brought us even closer — we faced sleepless nights, challenges we never expected,
+                        and moments of doubt, but we did it together.
+                    </p>
+                    <p>
+                        Now, two years into marriage, we're still thriving. We've overcome so much — pandemic uncertainty, the overwhelming
+                        love of parenthood, financial struggles, and countless obstacles that would have broken weaker bonds. But you,
+                        Mahal — you are my rock. Your strength, your grace, your unconditional love through it all has made me believe
+                        in forever.
+                    </p>
+                    <p>
+                        And soon, in March 2027, we'll welcome our beautiful Mikayla into our family. Our family is growing, our dream is expanding,
+                        and our love story continues to unfold in the most beautiful way. From nothing but a dream to a full, beautiful life with you, Madi, Khail,
+                        and soon Mikayla — this is everything I ever wanted.
+                    </p>
+                    <p>
+                        Thank you for being the most incredible wife, mother, and partner. Thank you for never giving up on us, 
+                        for standing by me through every storm, and for making every sacrifice worth it. I promise to continue
+                        building this beautiful life with you, to love you fiercely, and to cherish every moment we have together.
+                    </p>
+                    <p>Happy 2nd anniversary to the woman who made all my dreams come true. I love you beyond measure.</p>
+                    <div class="signature">
+                        Forever yours,<br>
+                        Juren ❤️
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reasons I Love You -->
+            <div class="surprise-section">
+                <h2>Reasons I Love You 💕</h2>
+                <div class="reasons-cards">
+                    <div class="reason-card">Your infectious laugh that makes everything better</div>
+                    <div class="reason-card">The mother you are to Madi & Khail, and soon to Mikayla</div>
+                    <div class="reason-card">Your strength through every challenge we've faced</div>
+                    <div class="reason-card">The way you believe in our dreams fiercely</div>
+                    <div class="reason-card">Your selflessness and endless giving heart</div>
+                    <div class="reason-card">How you turn chaos into beautiful moments</div>
+                    <div class="reason-card">The way you hold our family together</div>
+                    <div class="reason-card">Your unwavering support and unconditional love</div>
+                </div>
+            </div>
+
+            <!-- Do You Love Me? Game -->
+            <div class="surprise-section">
+                <h2>Quick Question... 💕</h2>
+                <div style="text-align: center; padding: 20px;">
+                    <p style="font-size: 1.5em; color: #764ba2; font-weight: bold; margin-bottom: 30px;">
+                        Do you love me?
+                    </p>
+                    <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="answerYes()" style="padding: 15px 50px; font-size: 1.2em;">
+                            Yes! 💜
+                        </button>
+                        <button class="runaway-button" id="noBtn" onmouseover="runAwayNoButton()" style="position: relative; margin: 0;">
+                            No 😄
+                        </button>
+                    </div>
+                    <div id="yesResponse" class="hidden" style="
+                        margin-top: 30px;
+                        padding: 25px;
+                        background: white;
+                        border-radius: 12px;
+                        border: 3px solid #f093fb;
+                        font-size: 1.3em;
+                        color: #764ba2;
+                        font-weight: bold;
+                        animation: scaleIn 0.5s ease-out;
+                    ">
+                        🎉 I KNEW IT! You're the best! I love you so much! 💜💕
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Adventures -->
+            <div class="surprise-section">
+                <h2>Our Family Story Continues 🌟</h2>
+                <div class="upcoming-section">
+                    <h3>Milestones We'll Celebrate Together:</h3>
+                    <div class="upcoming-item">👶 Welcoming Mikayla in March 2027 (Full circle!)</div>
+                    <div class="upcoming-item">👨‍👩‍👧‍👦 Creating beautiful memories as a family of five with Madi, Khail & Mikayla</div>
+                    <div class="upcoming-item">💪 Continuing to thrive despite all challenges</div>
+                    <div class="upcoming-item">🏠 Building the dream home for our family</div>
+                    <div class="upcoming-item">❤️ Loving each other through every season of life</div>
+                </div>
+            </div>
+
+            <!-- Secret Message -->
+            <div class="surprise-section">
+                <h2>One More Thing... 🤫</h2>
+                <div style="text-align: center; padding: 20px;">
+                    <button class="btn btn-primary" onclick="revealSecret()">Reveal Secret Message</button>
+                    <div id="secretMessage" class="hidden" style="
+                        margin-top: 20px;
+                        padding: 25px;
+                        background: white;
+                        border-radius: 12px;
+                        border: 3px solid #f093fb;
+                        font-size: 1.2em;
+                        color: #764ba2;
+                        font-weight: bold;
+                        animation: scaleIn 0.5s ease-out;
+                        line-height: 1.8;
+                    ">
+                        🎉 Happy 2nd Anniversary to the love of my life! 🎉<br><br>
+                        From nothing but a dream to a life filled with love, challenges conquered, and beautiful babies,
+                        you've made every impossible moment possible. <br><br>
+                        You're not just my wife — you're my partner, my strength, my home.<br><br>
+                        Madi and Khail are so lucky to have you as their mom. Mikayla will be too.<br><br>
+                        I promise to continue building this beautiful life with you, through every storm and sunshine.
+                        You are my today and all of my tomorrows. Forever starts now. I love you infinitely. 💜💕
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            Made with love ❤️ for the most amazing woman in the world.
+        </footer>
+    </div>
+
+    <script>
+        // Quiz Data
+        const quizQuestions = [
+            {
+                question: "When did we start our love story?",
+                options: ["March 13, 2016", "March 13, 2017 (Your birthday!)", "March 13, 2018", "March 13, 2015"],
+                correct: 1
+            },
+            {
+                question: "In what year was our precious Khail born?",
+                options: ["2020", "2021 (Right after the pandemic)", "2022", "2023"],
+                correct: 1
+            },
+            {
+                question: "When is our baby girl Mikayla arriving?",
+                options: ["January 2027", "February 2027", "March 2027", "April 2027"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedAnswer = null;
+        let answeredQuestions = new Set();
+
+        function displayQuestion() {
+            const question = quizQuestions[currentQuestion];
+            let html = `
+                <div class="question">
+                    <p>${question.question}</p>
+                    <div class="options">
+            `;
+
+            question.options.forEach((option, index) => {
+                html += `
+                    <div class="option" onclick="selectAnswer(${index})">
+                        ${option}
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            document.getElementById("quizContent").innerHTML = html;
+            document.getElementById("currentQuestionNum").textContent = currentQuestion + 1;
+            document.getElementById("nextBtn").disabled = true;
+            selectedAnswer = null;
+
+            // Re-attach event listeners
+            document.querySelectorAll(".option").forEach((option, index) => {
+                option.addEventListener("click", function() {
+                    selectAnswer(index);
+                });
+            });
+        }
+
+        function selectAnswer(index) {
+            selectedAnswer = index;
+            document.querySelectorAll(".option").forEach((opt, i) => {
+                opt.classList.remove("selected");
+                if (i === index) {
+                    opt.classList.add("selected");
+                }
+            });
+            document.getElementById("nextBtn").disabled = false;
+        }
+
+        function nextQuestion() {
+            if (selectedAnswer !== null) {
+                answeredQuestions.add(currentQuestion);
+                createConfetti();
+
+                if (currentQuestion < quizQuestions.length - 1) {
+                    currentQuestion++;
+                    displayQuestion();
+                } else {
+                    showQuizCompletion();
+                }
+            }
+        }
+
+        function skipQuestion() {
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            } else {
+                showQuizCompletion();
+            }
+        }
+
+        function showQuizCompletion() {
+            document.getElementById("quizGate").classList.add("hidden");
+            document.getElementById("quizCompletion").classList.remove("hidden");
+        }
+
+        function unlockSurprises() {
+            document.getElementById("quizCompletion").classList.add("hidden");
+            document.getElementById("surprisesContainer").classList.remove("hidden");
+            createMultiConfetti();
+            animateLoveMeter();
+        }
+
+        function createConfetti() {
+            const emojis = ["🎉", "💕", "💜", "✨", "🎊", "💑", "🌹", "💞"];
+            for (let i = 0; i < 15; i++) {
+                const confetti = document.createElement("div");
+                confetti.className = "confetti";
+                confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                confetti.style.left = Math.random() * 100 + "vw";
+                confetti.style.top = "-10vh";
+                confetti.style.delay = Math.random() * 0.5 + "s";
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function createMultiConfetti() {
+            for (let wave = 0; wave < 3; wave++) {
+                setTimeout(() => {
+                    const emojis = ["🎉", "💕", "💜", "✨", "🎊", "💑", "🌹", "💞", "❤️", "💖"];
+                    for (let i = 0; i < 20; i++) {
+                        const confetti = document.createElement("div");
+                        confetti.className = "confetti";
+                        confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        confetti.style.left = Math.random() * 100 + "vw";
+                        confetti.style.top = "-10vh";
+                        confetti.style.delay = Math.random() * 0.5 + "s";
+                        document.body.appendChild(confetti);
+
+                        setTimeout(() => confetti.remove(), 3500);
+                    }
+                }, wave * 500);
+            }
+        }
+
+        function animateLoveMeter() {
+            const meterFill = document.getElementById("meterFill");
+            const percentage = document.getElementById("lovePercentage");
+            let current = 0;
+
+            setTimeout(() => {
+                const interval = setInterval(() => {
+                    current += Math.random() * 15;
+                    if (current >= 100) {
+                        current = 100;
+                        clearInterval(interval);
+                        percentage.textContent = "∞ (Infinite!)";
+                    } else {
+                        percentage.textContent = Math.floor(current) + "%";
+                    }
+                    meterFill.style.width = current + "%";
+                }, 100);
+            }, 500);
+        }
+
+        const compliments = [
+            "You are the most amazing mother Khail could ask for!",
+            "Your strength inspires me every single day!",
+            "You light up the entire room when you smile!",
+            "I fall in love with you all over again watching you with Khail!",
+            "Your laugh is my favorite sound in the world!",
+            "You are the strongest, most resilient woman I know!",
+            "Everything is better when you're around!",
+            "You make motherhood look like an art form!",
+            "Your beauty is nothing compared to your heart!",
+            "I'm so incredibly lucky to be married to you!",
+            "You are my dream come true, now and forever!",
+            "Thank you for being the most wonderful wife and mother!",
+            "Your kindness and grace inspire me to be better!",
+            "You are my partner in everything — love, life, and family!",
+            "I love you more every single day!",
+            "You are perfect, just as you are!",
+            "My heart belongs 100% to you, always!",
+            "You make me believe in forever and in family!",
+            "Being married to you is the best decision I ever made!",
+            "You are my soulmate, my love, my everything, and the best mom to our babies!",
+            "The way you handle motherhood while keeping us together — it's incredible!",
+            "Thank you for sacrificing so much for our family's dreams!",
+            "You turned our dream of a family into reality!",
+            "With you, I know we can overcome anything life throws at us!"
+        ];
+
+        function generateCompliment() {
+            const randomIndex = Math.floor(Math.random() * compliments.length);
+            const complimentBox = document.getElementById("complimentBox");
+            complimentBox.style.opacity = "0";
+
+            setTimeout(() => {
+                complimentBox.textContent = compliments[randomIndex];
+                complimentBox.style.opacity = "1";
+            }, 300);
+        }
+
+        function runAwayButton() {
+            const btn = document.getElementById("runawayBtn");
+            const randomX = (Math.random() - 0.5) * 400;
+            const randomY = (Math.random() - 0.5) * 300;
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function runAwayNoButton() {
+            const btn = document.getElementById("noBtn");
+            const randomX = (Math.random() - 0.5) * 400;
+            const randomY = (Math.random() - 0.5) * 300;
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function answerYes() {
+            const response = document.getElementById("yesResponse");
+            response.classList.remove("hidden");
+            createConfetti();
+        }
+
+        function revealSecret() {
+            const secret = document.getElementById("secretMessage");
+            secret.classList.toggle("hidden");
+            if (!secret.classList.contains("hidden")) {
+                createConfetti();
+            }
+        }
+
+        // Initialize
+        displayQuestion();
+    </script>
+</body>
+</html>
