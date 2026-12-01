@@ -470,16 +470,25 @@
             height: 100%;
             text-align: center;
             font-size: 3em;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             animation: fadeIn 0.5s ease-out;
             position: relative;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
         .gallery-slide.active {
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+        }
+
+        .gallery-slide img {
+            max-width: 100%;
+            max-height: 350px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-bottom: 15px;
         }
 
         .slide-emoji {
@@ -488,10 +497,10 @@
         }
 
         .slide-caption {
-            color: white;
+            color: #764ba2;
             font-size: 1.3em;
             font-weight: bold;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .gallery-controls {
@@ -942,7 +951,7 @@
             <p class="subtitle">Our Journey of Dreams, Love & Family</p>
             <div class="date-info">
                 Our love story began on March 13, 2017 — your birthday, our beginning ✨<br>
-                <strong>Now we're building our forever with Madi & Khail, and welcoming Mikayla in March 2027 👶💕</strong>
+                <strong>Now we're building our forever with Madi & Khail, and welcoming Mikayla in 2027 👶💕</strong>
             </div>
         </div>
 
@@ -1006,7 +1015,7 @@
                         in forever.
                     </p>
                     <p>
-                        And soon, in March 2027, we'll welcome our beautiful Mikayla into our family. Our family is growing, our dream is expanding,
+                        And soon, in 2027, we'll welcome our beautiful Mikayla into our family. Our family is growing, our dream is expanding,
                         and our love story continues to unfold in the most beautiful way. From nothing but a dream to a full, beautiful life with you, Madi, Khail,
                         and soon Mikayla — this is everything I ever wanted.
                     </p>
@@ -1044,24 +1053,24 @@
                 <div class="gallery-container">
                     <div class="gallery-slider">
                         <div class="gallery-slide active">
-                            <img src="us 2.jpeg" alt="Us Together" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
+                            <img src="us 2.jpeg" alt="Us Together">
                             <div class="slide-caption">Our Love Story Begins - March 13, 2017</div>
                         </div>
                         <div class="gallery-slide">
-                            <img src="madi.jpeg" alt="Madi - Our First Dream" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
+                            <img src="madi.jpeg" alt="Madi - Our First Dream">
                             <div class="slide-caption">Baby Madi - Our First Dream</div>
                         </div>
                         <div class="gallery-slide">
-                            <img src="khail.jpeg" alt="Khail - Our Miracle" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
+                            <img src="khail.jpeg" alt="Khail - Our Miracle">
                             <div class="slide-caption">Khail Arrives - Our 2021 Miracle</div>
                         </div>
                         <div class="gallery-slide">
-                            <img src="4 of us.jpeg" alt="Our Growing Family" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
-                            <div class="slide-caption">Our Growing Family - Three Beautiful Hearts</div>
+                            <img src="4 of us.jpeg" alt="Our Growing Family">
+                            <div class="slide-caption">Our Growing Family</div>
                         </div>
                         <div class="gallery-slide">
-                            <img src="mikayla's ultz.jpg" alt="Mikayla Coming Soon" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
-                            <div class="slide-caption">Welcoming Mikayla - March 2027</div>
+                            <img src="mikayla's ultz.jpg" alt="Mikayla Coming Soon">
+                            <div class="slide-caption">Welcoming Mikayla - 2027</div>
                         </div>
                     </div>
                     <div class="gallery-controls">
@@ -1077,7 +1086,7 @@
 
             <!-- Playlist -->
             <div class="surprise-section">
-                <h2>Our Love Playlist 🎵</h2>
+                <h2>Your Love Playlist 🎵</h2>
                 <div class="playlist-container">
                     <div class="playlist-header">
                         <h3>🎤 Justin Bieber Vibes</h3>
@@ -1178,7 +1187,7 @@
                             Yes! 💜
                         </button>
                         <button class="runaway-button" id="noBtn" onmouseover="runAwayNoButton()" style="position: relative; margin: 0;">
-                            No 😄
+                            No 😢
                         </button>
                     </div>
                     <div id="yesResponse" class="hidden" style="
@@ -1202,7 +1211,7 @@
                 <h2>Our Family Story Continues 🌟</h2>
                 <div class="upcoming-section">
                     <h3>Milestones We'll Celebrate Together:</h3>
-                    <div class="upcoming-item">👶 Welcoming Mikayla in March 2027 (Full circle!)</div>
+                    <div class="upcoming-item">👶 Welcoming Mikayla in 2027</div>
                     <div class="upcoming-item">👨‍👩‍👧‍👦 Creating beautiful memories as a family of five with Madi, Khail & Mikayla</div>
                     <div class="upcoming-item">💪 Continuing to thrive despite all challenges</div>
                     <div class="upcoming-item">🏠 Building the dream home for our family</div>
@@ -1278,17 +1287,17 @@
         const quizQuestions = [
             {
                 question: "When did we start our love story?",
-                options: ["March 13, 2016", "March 13, 2017 (Your birthday!)", "March 13, 2018", "March 13, 2015"],
+                options: ["March 13, 2016", "March 13, 2017", "March 13, 2018", "March 13, 2015"],
                 correct: 1
             },
             {
                 question: "In what year was our precious Khail born?",
-                options: ["2020", "2021 (Right after the pandemic)", "2022", "2023"],
+                options: ["2020", "2021", "2022", "2023"],
                 correct: 1
             },
             {
                 question: "When is our baby girl Mikayla arriving?",
-                options: ["January 2027", "February 2027", "March 2027", "April 2027"],
+                options: ["January 2027", "February 2027", "2027", "April 2027"],
                 correct: 2
             }
         ];
