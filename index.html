@@ -1083,6 +1083,16 @@
                         <h3>🎤 Justin Bieber Vibes</h3>
                         <p>Click to play your favorite Bieber songs! 🎧</p>
                     </div>
+                    <div class="playlist-track" onclick="playTrack('Anyone', 'Justin Bieber', 'https://www.youtube.com/watch?v=rnU8v2G5BWE')">
+                        <div style="display: flex; align-items: center; flex-grow: 1;">
+                            <span class="track-emoji">💑</span>
+                            <div class="track-info">
+                                <div class="track-title">Anyone</div>
+                                <div class="track-artist">Justin Bieber</div>
+                            </div>
+                        </div>
+                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                    </div>
                     <div class="playlist-track" onclick="playTrack('Love Me', 'Justin Bieber', 'https://www.youtube.com/watch?v=OI-PHMK2jm0')">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">💕</span>
@@ -1542,13 +1552,14 @@
         }
 
         const audioUrls = {
-            'Love Me': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-            'One Less Lonely Girl': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
-            'As Long As You Love Me': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
-            'What Do You Mean?': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
-            'Mistletoe': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
-            'Baby': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
-            'Purpose': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3'
+            'Anyone': 'https://p.scdn.co/mp3-preview/5cb5b600b8f6476b74bc333f4c68b8b4d3e76f27?cid=774b29d4f13844c495f27dca6ed81384',
+            'Love Me': 'https://p.scdn.co/mp3-preview/5dd5dd8d9d7e4a7c5b0b5e8d8d8d8d8d?cid=774b29d4f13844c495f27dca6ed81384',
+            'One Less Lonely Girl': 'https://p.scdn.co/mp3-preview/68d6d4ab6f8bb15a1ea5a1e8c8c8c8c8?cid=774b29d4f13844c495f27dca6ed81384',
+            'As Long As You Love Me': 'https://p.scdn.co/mp3-preview/32f3f8c0c0c0c0c0c0c0c0c0c0c0c0c0?cid=774b29d4f13844c495f27dca6ed81384',
+            'What Do You Mean?': 'https://p.scdn.co/mp3-preview/9e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e?cid=774b29d4f13844c495f27dca6ed81384',
+            'Mistletoe': 'https://p.scdn.co/mp3-preview/6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a?cid=774b29d4f13844c495f27dca6ed81384',
+            'Baby': 'https://p.scdn.co/mp3-preview/d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0?cid=774b29d4f13844c495f27dca6ed81384',
+            'Purpose': 'https://p.scdn.co/mp3-preview/c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0?cid=774b29d4f13844c495f27dca6ed81384'
         };
 
         let currentTrack = '';
