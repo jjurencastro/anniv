@@ -914,6 +914,67 @@
             color: white;
         }
 
+        .letter-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .letter-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        .letter-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .letter-text {
+            font-size: 1.3em;
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .letter-subtext {
+            font-size: 1em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .open-letter-btn {
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .open-letter-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(240, 147, 251, 0.4);
+        }
+
         @media (max-width: 600px) {
             .header h1 {
                 font-size: 2em;
@@ -944,6 +1005,16 @@
     </style>
 </head>
 <body>
+    <!-- Letter Overlay -->
+    <div id="letterOverlay" class="letter-overlay">
+        <div class="letter-container">
+            <div class="letter-icon">💌</div>
+            <div class="letter-text">A Letter From My Heart</div>
+            <div class="letter-subtext">Click to open and start the celebration with our song 🎵</div>
+            <button class="open-letter-btn" onclick="openLetter()">Open Letter ❤️</button>
+        </div>
+    </div>
+
     <div class="container">
         <!-- Header -->
         <div class="header">
@@ -1315,6 +1386,11 @@
         let selectedAnswer = null;
         let answeredQuestions = new Set();
 
+        function openLetter() {
+            document.getElementById("letterOverlay").style.display = 'none';
+            playBackgroundMusic();
+        }
+
         function displayQuestion() {
             const question = quizQuestions[currentQuestion];
             let html = `
@@ -1362,7 +1438,6 @@
 
         function nextQuestion() {
             if (selectedAnswer !== null) {
-                playBackgroundMusic();
                 answeredQuestions.add(currentQuestion);
                 createConfetti();
 
@@ -1376,7 +1451,6 @@
         }
 
         function skipQuestion() {
-            playBackgroundMusic();
             if (currentQuestion < quizQuestions.length - 1) {
                 currentQuestion++;
                 displayQuestion();
