@@ -1552,14 +1552,14 @@
         }
 
         const audioUrls = {
-            'Anyone': 'https://p.scdn.co/mp3-preview/5cb5b600b8f6476b74bc333f4c68b8b4d3e76f27?cid=774b29d4f13844c495f27dca6ed81384',
-            'Love Me': 'https://p.scdn.co/mp3-preview/5dd5dd8d9d7e4a7c5b0b5e8d8d8d8d8d?cid=774b29d4f13844c495f27dca6ed81384',
-            'One Less Lonely Girl': 'https://p.scdn.co/mp3-preview/68d6d4ab6f8bb15a1ea5a1e8c8c8c8c8?cid=774b29d4f13844c495f27dca6ed81384',
-            'As Long As You Love Me': 'https://p.scdn.co/mp3-preview/32f3f8c0c0c0c0c0c0c0c0c0c0c0c0c0?cid=774b29d4f13844c495f27dca6ed81384',
-            'What Do You Mean?': 'https://p.scdn.co/mp3-preview/9e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e?cid=774b29d4f13844c495f27dca6ed81384',
-            'Mistletoe': 'https://p.scdn.co/mp3-preview/6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a?cid=774b29d4f13844c495f27dca6ed81384',
-            'Baby': 'https://p.scdn.co/mp3-preview/d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0?cid=774b29d4f13844c495f27dca6ed81384',
-            'Purpose': 'https://p.scdn.co/mp3-preview/c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0?cid=774b29d4f13844c495f27dca6ed81384'
+            'Anyone': 'https://www.youtube.com/watch?v=rnU8v2G5BWE',
+            'Love Me': 'https://www.youtube.com/watch?v=OI-PHMK2jm0',
+            'One Less Lonely Girl': 'https://www.youtube.com/watch?v=5JrPi0czcbA',
+            'As Long As You Love Me': 'https://www.youtube.com/watch?v=XWTTzw9C5G8',
+            'What Do You Mean?': 'https://www.youtube.com/watch?v=F-H5sKfM7Uw',
+            'Mistletoe': 'https://www.youtube.com/watch?v=VZjVjn7RRkk',
+            'Baby': 'https://www.youtube.com/watch?v=3B8ZbIv2wTc',
+            'Purpose': 'https://www.youtube.com/watch?v=Hl4AZaKRCc8'
         };
 
         let currentTrack = '';
@@ -1567,18 +1567,22 @@
 
         function playTrack(title, artist, youtubeUrl) {
             currentTrack = title;
-            const audio = document.getElementById("backgroundMusic");
-            const audioUrl = audioUrls[title] || 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+            const youtubeLink = audioUrls[title] || youtubeUrl;
+            const videoId = youtubeLink.split('v=')[1];
             
-            audio.src = audioUrl;
-            audio.load();
-            audio.play().catch(e => console.log("Audio play error:", e));
+            // Create or update hidden YouTube player
+            let hiddenPlayer = document.getElementById("hiddenYoutubePlayer");
+            if (!hiddenPlayer) {
+                hiddenPlayer = document.createElement("div");
+                hiddenPlayer.id = "hiddenYoutubePlayer";
+                hiddenPlayer.style.display = "none";
+                document.body.appendChild(hiddenPlayer);
+            }
+            
+            hiddenPlayer.innerHTML = `<iframe width="100" height="100" src="https://www.youtube.com/embed/${videoId}?autoplay=1" allow="autoplay" style="display:none;"></iframe>`;
             
             isPlaying = true;
-            updateProgressBar();
             createConfetti();
-            
-            // Show brief notification instead of modal
             showMusicNotification(title, artist);
         }
 
