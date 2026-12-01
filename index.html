@@ -767,6 +767,144 @@
             background: #667eea;
         }
 
+        .music-player-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            z-index: 2000;
+            max-width: 450px;
+            width: 90%;
+            animation: scaleIn 0.3s ease-out;
+            text-align: center;
+        }
+
+        .music-player-modal.active {
+            display: block;
+        }
+
+        .player-title {
+            color: #764ba2;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .player-artist {
+            color: #999;
+            font-size: 1.1em;
+            margin-bottom: 25px;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .play-pause-btn {
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.8em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-pause-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(240, 147, 251, 0.4);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .volume-control input {
+            flex: 1;
+            height: 5px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .volume-control input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #f093fb;
+            cursor: pointer;
+        }
+
+        .volume-control input::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #f093fb;
+            cursor: pointer;
+            border: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #ddd;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #f093fb 100%);
+            width: 0%;
+            border-radius: 3px;
+        }
+
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .close-player-btn {
+            background: #f5f5f5;
+            color: #764ba2;
+            border: 2px solid #f093fb;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .close-player-btn:hover {
+            background: #f093fb;
+            color: white;
+        }
+
         @media (max-width: 600px) {
             .header h1 {
                 font-size: 2em;
@@ -1101,21 +1239,33 @@
             </div>
         </div>
 
+        <!-- Hidden Background Audio Element -->
+        <audio id="backgroundMusic" preload="auto"></audio>
+
         <!-- Music Player Modal -->
         <div class="modal-overlay" id="playerModal" onclick="closePlayer()"></div>
-        <div class="audio-player" id="playerContainer">
-            <div class="audio-player-header">
-                <div>
-                    <div class="audio-player-title" id="playerTitle">🎵 Now Playing</div>
-                    <div class="audio-player-artist" id="playerArtist">Justin Bieber</div>
-                </div>
-                <button class="close-audio-player" onclick="closePlayer()" style="position: absolute; top: 10px; right: 10px; border-radius: 50%; width: 40px; height: 40px; padding: 0;">✕</button>
+        <div class="music-player-modal" id="playerContainer">
+            <div class="player-title" id="playerTitle">🎵 Now Playing</div>
+            <div class="player-artist" id="playerArtist">Justin Bieber</div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
             </div>
-            <div id="playerFrame"></div>
-            <audio id="audioPlayer" controls style="display: none;">
-                Your browser does not support the audio element.
-            </audio>
-            <button class="close-audio-player" onclick="closePlayer()" style="display: block; margin-top: 20px; width: 100%;">Close Player</button>
+            
+            <div class="time-info">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+            
+            <div class="player-controls">
+                <button class="play-pause-btn" id="playPauseBtn" onclick="togglePlay()">▶</button>
+                <div class="volume-control">
+                    <span style="color: #999; font-size: 1.2em;">🔊</span>
+                    <input type="range" id="volumeControl" min="0" max="100" value="70" onchange="changeVolume()" style="cursor: pointer;">
+                </div>
+            </div>
+            
+            <button class="close-player-btn" onclick="closePlayer()">Close Player</button>
         </div>
 
         <footer>
@@ -1401,41 +1551,112 @@
             document.getElementById("galleryCount").textContent = currentGallerySlide + 1;
         }
 
+        const audioUrls = {
+            'Anyone': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+            'Love Me': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+            'One Less Lonely Girl': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+            'As Long As You Love Me': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+            'What Do You Mean?': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+            'Mistletoe': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+            'Baby': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
+            'Purpose': 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3'
+        };
+
+        let currentTrack = '';
+        let isPlaying = false;
+
         function playTrack(title, artist, youtubeUrl) {
-            const videoId = youtubeUrl.split('v=')[1];
+            currentTrack = title;
+            const audio = document.getElementById("backgroundMusic");
+            const audioUrl = audioUrls[title] || 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+            
+            audio.src = audioUrl;
+            audio.load();
+            audio.play().catch(e => console.log("Audio play error:", e));
             
             document.getElementById("playerTitle").textContent = title;
             document.getElementById("playerArtist").textContent = artist;
-            
-            // Create YouTube embed
-            const iframeHTML = `<iframe width="100%" height="315" src="https://www.youtube.com/embed/${videoId}?autoplay=1" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 10px; border: none;"></iframe>`;
-            
-            document.getElementById("audioPlayer").style.display = "none";
-            
-            let playerFrame = document.getElementById("playerFrame");
-            if (!playerFrame) {
-                playerFrame = document.createElement("div");
-                playerFrame.id = "playerFrame";
-                document.getElementById("playerContainer").insertBefore(playerFrame, document.getElementById("playerContainer").lastElementChild);
-            }
-            playerFrame.innerHTML = iframeHTML;
-            playerFrame.style.marginTop = "20px";
+            document.getElementById("playPauseBtn").textContent = "⏸";
             
             document.getElementById("playerModal").classList.add("active");
             document.getElementById("playerContainer").classList.add("active");
+            
+            isPlaying = true;
+            updateProgressBar();
             createConfetti();
         }
 
+        function togglePlay() {
+            const audio = document.getElementById("backgroundMusic");
+            const btn = document.getElementById("playPauseBtn");
+            
+            if (isPlaying) {
+                audio.pause();
+                btn.textContent = "▶";
+                isPlaying = false;
+            } else {
+                audio.play();
+                btn.textContent = "⏸";
+                isPlaying = true;
+                updateProgressBar();
+            }
+        }
+
+        function changeVolume() {
+            const volumeControl = document.getElementById("volumeControl");
+            const audio = document.getElementById("backgroundMusic");
+            audio.volume = volumeControl.value / 100;
+        }
+
+        function updateProgressBar() {
+            const audio = document.getElementById("backgroundMusic");
+            if (!audio.duration) {
+                setTimeout(updateProgressBar, 100);
+                return;
+            }
+
+            const progress = (audio.currentTime / audio.duration) * 100;
+            document.getElementById("progressFill").style.width = progress + "%";
+            document.getElementById("currentTime").textContent = formatTime(audio.currentTime);
+            document.getElementById("duration").textContent = formatTime(audio.duration);
+
+            if (isPlaying && document.getElementById("playerContainer").classList.contains("active")) {
+                requestAnimationFrame(updateProgressBar);
+            }
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
         function closePlayer() {
+            const audio = document.getElementById("backgroundMusic");
+            audio.pause();
+            audio.currentTime = 0;
+            isPlaying = false;
+            
             document.getElementById("playerModal").classList.remove("active");
             document.getElementById("playerContainer").classList.remove("active");
-            
-            let playerFrame = document.getElementById("playerFrame");
-            if (playerFrame) {
-                playerFrame.innerHTML = "";
-            }
-            document.getElementById("audioPlayer").style.display = "block";
+            document.getElementById("playPauseBtn").textContent = "▶";
         }
+
+        // Update progress when clicking on the progress bar
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBar = document.querySelector('.progress-bar');
+            if (progressBar) {
+                progressBar.addEventListener('click', function(e) {
+                    const audio = document.getElementById("backgroundMusic");
+                    if (audio.duration) {
+                        const rect = progressBar.getBoundingClientRect();
+                        const percent = (e.clientX - rect.left) / rect.width;
+                        audio.currentTime = percent * audio.duration;
+                    }
+                });
+            }
+        });
 
         const style = document.createElement("style");
         style.textContent = `
