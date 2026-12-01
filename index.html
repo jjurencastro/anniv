@@ -446,6 +446,191 @@
             font-size: 0.9em;
         }
 
+        /* Photo Gallery Styles */
+        .gallery-container {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .gallery-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            aspect-ratio: 4/3;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            font-size: 3em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            animation: fadeIn 0.5s ease-out;
+            position: relative;
+        }
+
+        .gallery-slide.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-emoji {
+            font-size: 5em;
+            margin-bottom: 15px;
+        }
+
+        .slide-caption {
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .gallery-btn {
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .gallery-counter {
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 1.1em;
+            flex: 1;
+            text-align: center;
+        }
+
+        .gallery-dots {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        /* Playlist Styles */
+        .playlist-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #f093fb;
+        }
+
+        .playlist-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .playlist-header h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .playlist-header p {
+            color: #666;
+            font-style: italic;
+        }
+
+        .playlist-track {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(240, 147, 251, 0.08) 100%);
+            border-left: 4px solid #f093fb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .playlist-track:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(240, 147, 251, 0.15) 100%);
+            transform: translateX(5px);
+        }
+
+        .track-info {
+            text-align: left;
+        }
+
+        .track-title {
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+
+        .track-artist {
+            color: #999;
+            font-size: 0.95em;
+            margin-top: 3px;
+        }
+
+        .track-emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
         @media (max-width: 600px) {
             .header h1 {
                 font-size: 2em;
@@ -461,6 +646,16 @@
 
             .container {
                 padding: 25px 20px;
+            }
+
+            .gallery-controls {
+                flex-wrap: wrap;
+            }
+
+            .gallery-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2em;
             }
         }
     </style>
@@ -566,6 +761,134 @@
                     <div class="reason-card">How you turn chaos into beautiful moments</div>
                     <div class="reason-card">The way you hold our family together</div>
                     <div class="reason-card">Your unwavering support and unconditional love</div>
+                </div>
+            </div>
+
+            <!-- Photo Gallery -->
+            <div class="surprise-section">
+                <h2>Our Beautiful Memories 📸</h2>
+                <div class="gallery-container">
+                    <div class="gallery-slider">
+                        <div class="gallery-slide active">
+                            <div class="slide-emoji">💑</div>
+                            <div class="slide-caption">Our Love Story Begins - March 13, 2017</div>
+                        </div>
+                        <div class="gallery-slide">
+                            <div class="slide-emoji">👶</div>
+                            <div class="slide-caption">Baby Madi - Our First Dream</div>
+                        </div>
+                        <div class="gallery-slide">
+                            <div class="slide-emoji">👨‍👩‍👦</div>
+                            <div class="slide-caption">Khail Arrives - Our 2021 Miracle</div>
+                        </div>
+                        <div class="gallery-slide">
+                            <div class="slide-emoji">💑👶👧👦</div>
+                            <div class="slide-caption">Our Growing Family - Three Beautiful Hearts</div>
+                        </div>
+                        <div class="gallery-slide">
+                            <div class="slide-emoji">👨‍👩‍👧‍👦</div>
+                            <div class="slide-caption">Welcoming Mikayla - March 2027</div>
+                        </div>
+                    </div>
+                    <div class="gallery-controls">
+                        <button class="gallery-btn" onclick="previousSlide()">❮</button>
+                        <div class="gallery-counter"><span id="galleryCount">1</span> / 5</div>
+                        <button class="gallery-btn" onclick="nextSlide()">❯</button>
+                    </div>
+                    <div class="gallery-dots" id="galleryDots">
+                        <!-- Dots will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playlist -->
+            <div class="surprise-section">
+                <h2>Our Love Playlist 🎵</h2>
+                <div class="playlist-container">
+                    <div class="playlist-header">
+                        <h3>🎤 Justin Bieber Vibes</h3>
+                        <p>Click to play your favorite Bieber songs! 🎧</p>
+                    </div>
+                    <div class="playlist-track" onclick="playTrack('Sorry', 'Justin Bieber')">
+                        <div style="display: flex; align-items: center; flex-grow: 1;">
+                            <span class="track-emoji">💔</span>
+                            <div class="track-info">
+                                <div class="track-title">Sorry</div>
+                                <div class="track-artist">Justin Bieber</div>
+                            </div>
+                        </div>
+                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                    </div>
+                    <div class="playlist-track" onclick="playTrack('Love Me', 'Justin Bieber')">
+                        <div style="display: flex; align-items: center; flex-grow: 1;">
+                            <span class="track-emoji">💕</span>
+                            <div class="track-info">
+                                <div class="track-title">Love Me</div>
+                                <div class="track-artist">Justin Bieber</div>
+                            </div>
+                        </div>
+                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                    </div>
+                    <div class="playlist-track" onclick="playTrack('One Less Lonely Girl', 'Justin Bieber')">
+                        <div style="display: flex; align-items: center; flex-grow: 1;">
+                            <span class="track-emoji">👰‍♀️</span>
+                            <div class="track-info">
+                                <div class="track-title">One Less Lonely Girl</div>
+                                <div class="track-artist">Justin Bieber</div>
+                            </div>
+                        </div>
+                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                    </div>
+                    <div class="playlist-track" onclick="playTrack('As Long As You Love Me', 'Justin Bieber')">
+                        <div style="display: flex; align-items: center; flex-grow: 1;">
+                            <span class="track-emoji">❤️</span>
+                            <div class="track-info">
+                                <div class="track-title">As Long As You Love Me</div>
+                                <div class="track-artist">Justin Bieber</div>
+                            </div>
+                        </div>
+                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                    </div>
+                    <div class="playlist-track" onclick="playTrack('What Do You Mean?', 'Justin Bieber')">
+                        <div style="display: flex; align-items: center; flex-grow: 1;">
+                            <span class="track-emoji">🤔</span>
+                            <div class="track-info">
+                                <div class="track-title">What Do You Mean?</div>
+                                <div class="track-artist">Justin Bieber</div>
+                            </div>
+                        </div>
+                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                    </div>
+                    <div class="playlist-track" onclick="playTrack('Mistletoe', 'Justin Bieber')">
+                        <div style="display: flex; align-items: center; flex-grow: 1;">
+                            <span class="track-emoji">🎄</span>
+                            <div class="track-info">
+                                <div class="track-title">Mistletoe</div>
+                                <div class="track-artist">Justin Bieber</div>
+                            </div>
+                        </div>
+                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                    </div>
+                    <div class="playlist-track" onclick="playTrack('Baby', 'Justin Bieber')">
+                        <div style="display: flex; align-items: center; flex-grow: 1;">
+                            <span class="track-emoji">👶</span>
+                            <div class="track-info">
+                                <div class="track-title">Baby</div>
+                                <div class="track-artist">Justin Bieber</div>
+                            </div>
+                        </div>
+                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                    </div>
+                    <div class="playlist-track" onclick="playTrack('Purpose', 'Justin Bieber')">
+                        <div style="display: flex; align-items: center; flex-grow: 1;">
+                            <span class="track-emoji">✨</span>
+                            <div class="track-info">
+                                <div class="track-title">Purpose</div>
+                                <div class="track-artist">Justin Bieber</div>
+                            </div>
+                        </div>
+                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                    </div>
                 </div>
             </div>
 
@@ -873,6 +1196,108 @@
 
         // Initialize
         displayQuestion();
+        initializeGallery();
+
+        // Gallery functionality
+        let currentGallerySlide = 0;
+
+        function initializeGallery() {
+            const totalSlides = document.querySelectorAll(".gallery-slide").length;
+            let dots = "";
+            for (let i = 0; i < totalSlides; i++) {
+                dots += `<div class="dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>`;
+            }
+            document.getElementById("galleryDots").innerHTML = dots;
+        }
+
+        function nextSlide() {
+            const slides = document.querySelectorAll(".gallery-slide");
+            const totalSlides = slides.length;
+            currentGallerySlide = (currentGallerySlide + 1) % totalSlides;
+            updateGallery();
+            createConfetti();
+        }
+
+        function previousSlide() {
+            const slides = document.querySelectorAll(".gallery-slide");
+            const totalSlides = slides.length;
+            currentGallerySlide = (currentGallerySlide - 1 + totalSlides) % totalSlides;
+            updateGallery();
+        }
+
+        function goToSlide(index) {
+            currentGallerySlide = index;
+            updateGallery();
+        }
+
+        function updateGallery() {
+            document.querySelectorAll(".gallery-slide").forEach((slide, index) => {
+                slide.classList.remove("active");
+                if (index === currentGallerySlide) {
+                    slide.classList.add("active");
+                }
+            });
+
+            document.querySelectorAll(".dot").forEach((dot, index) => {
+                dot.classList.remove("active");
+                if (index === currentGallerySlide) {
+                    dot.classList.add("active");
+                }
+            });
+
+            document.getElementById("galleryCount").textContent = currentGallerySlide + 1;
+        }
+
+        function playTrack(title, artist) {
+            const notification = document.createElement("div");
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
+                color: white;
+                padding: 20px 30px;
+                border-radius: 50px;
+                font-weight: bold;
+                z-index: 1000;
+                animation: slideIn 0.5s ease-out;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            `;
+            notification.textContent = `🎵 Now playing: ${title} by ${artist}`;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = "slideOut 0.5s ease-out forwards";
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+
+            createConfetti();
+        }
+
+        const style = document.createElement("style");
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>
