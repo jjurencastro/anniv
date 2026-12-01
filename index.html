@@ -1255,8 +1255,9 @@
         <iframe 
             id="backgroundMusicIframe"
             style="display: none; width: 0; height: 0; border: none; visibility: hidden;"
-            src="https://www.youtube.com/embed/RB-RcX5DS5A?autoplay=1&controls=0&modestbranding=1&rel=0&fs=0"
-            allow="autoplay"
+            src="https://www.youtube.com/embed/RB-RcX5DS5A?autoplay=1&mute=0&controls=0&modestbranding=1&rel=0&fs=0&playsinline=1"
+            allow="autoplay; encrypted-media"
+            loading="lazy"
         ></iframe>
 
         <!-- Music Player Modal -->
@@ -1731,6 +1732,14 @@
 
         // Update progress when clicking on the progress bar
         document.addEventListener('DOMContentLoaded', function() {
+            // Initialize background music
+            setTimeout(function() {
+                const bgFrame = document.getElementById("backgroundMusicIframe");
+                if (bgFrame) {
+                    bgFrame.style.display = 'none';
+                }
+            }, 100);
+
             const progressBar = document.querySelector('.progress-bar');
             if (progressBar) {
                 progressBar.addEventListener('click', function(e) {
