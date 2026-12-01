@@ -975,6 +975,59 @@
             box-shadow: 0 5px 20px rgba(240, 147, 251, 0.4);
         }
 
+        .side-player-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            z-index: 999;
+            animation: slideUp 0.4s ease-out;
+            display: none;
+        }
+
+        .side-player-container.active {
+            display: block;
+        }
+
+        .side-player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f093fb;
+        }
+
+        .side-player-title {
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 0;
+        }
+
+        .close-side-player {
+            background: none;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            color: #f093fb;
+        }
+
+        .close-side-player:hover {
+            color: #764ba2;
+        }
+
+        .side-player-iframe {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            border: none;
+        }
+
         @media (max-width: 600px) {
             .header h1 {
                 font-size: 2em;
@@ -1322,14 +1375,20 @@
         <!-- Hidden Background Audio Element -->
         <audio id="backgroundMusic" preload="auto"></audio>
 
-        <!-- Hidden Background Music (Autoplay) -->
-        <iframe 
-            id="backgroundMusicIframe"
-            style="display: none; width: 0; height: 0; border: none; visibility: hidden;"
-            src="https://www.youtube.com/embed/RB-RcX5DS5A?controls=0&modestbranding=1&rel=0&fs=0&playsinline=1"
-            allow="autoplay; encrypted-media"
-            loading="lazy"
-        ></iframe>
+        <!-- Background Music Player (Side) -->
+        <div id="sidePlayerContainer" class="side-player-container">
+            <div class="side-player-header">
+                <h3 class="side-player-title">🎵 Background Music</h3>
+                <button class="close-side-player" onclick="closeSidePlayer()">✕</button>
+            </div>
+            <iframe 
+                id="backgroundMusicIframe"
+                class="side-player-iframe"
+                src="https://www.youtube.com/embed/SPUJIbXN0WY?autoplay=0&controls=1&modestbranding=1&rel=0&fs=0&playsinline=1"
+                allow="autoplay; encrypted-media"
+                loading="lazy"
+            ></iframe>
+        </div>
 
         <!-- Music Player Modal -->
         <div class="modal-overlay" id="playerModal" onclick="closePlayer()"></div>
@@ -1661,19 +1720,25 @@
         let backgroundMusicPlaying = false;
 
         function playBackgroundMusic() {
-            const bgMusic = document.getElementById("backgroundMusicIframe");
-            if (bgMusic && !backgroundMusicPlaying) {
-                bgMusic.style.display = 'none';
-                bgMusic.src = bgMusic.src + '&autoplay=1';
+            const sidePlayer = document.getElementById("sidePlayerContainer");
+            if (sidePlayer && !backgroundMusicPlaying) {
+                sidePlayer.classList.add('active');
                 backgroundMusicPlaying = true;
             }
         }
 
         function stopBackgroundMusic() {
-            const bgMusic = document.getElementById("backgroundMusicIframe");
-            if (bgMusic) {
-                bgMusic.style.display = 'none';
-                bgMusic.src = bgMusic.src.replace('&autoplay=1', '');
+            const sidePlayer = document.getElementById("sidePlayerContainer");
+            if (sidePlayer) {
+                sidePlayer.classList.remove('active');
+                backgroundMusicPlaying = false;
+            }
+        }
+
+        function closeSidePlayer() {
+            const sidePlayer = document.getElementById("sidePlayerContainer");
+            if (sidePlayer) {
+                sidePlayer.classList.remove('active');
                 backgroundMusicPlaying = false;
             }
         }
@@ -1818,14 +1883,6 @@
 
         // Update progress when clicking on the progress bar
         document.addEventListener('DOMContentLoaded', function() {
-            // Initialize background music
-            setTimeout(function() {
-                const bgFrame = document.getElementById("backgroundMusicIframe");
-                if (bgFrame) {
-                    bgFrame.style.display = 'none';
-                }
-            }, 100);
-
             const progressBar = document.querySelector('.progress-bar');
             if (progressBar) {
                 progressBar.addEventListener('click', function(e) {
