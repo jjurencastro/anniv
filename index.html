@@ -1552,14 +1552,14 @@
         }
 
         const audioUrls = {
-            'Anyone': 'https://www.youtube.com/watch?v=rnU8v2G5BWE',
-            'Love Me': 'https://www.youtube.com/watch?v=OI-PHMK2jm0',
-            'One Less Lonely Girl': 'https://www.youtube.com/watch?v=5JrPi0czcbA',
-            'As Long As You Love Me': 'https://www.youtube.com/watch?v=XWTTzw9C5G8',
-            'What Do You Mean?': 'https://www.youtube.com/watch?v=F-H5sKfM7Uw',
-            'Mistletoe': 'https://www.youtube.com/watch?v=VZjVjn7RRkk',
-            'Baby': 'https://www.youtube.com/watch?v=3B8ZbIv2wTc',
-            'Purpose': 'https://www.youtube.com/watch?v=Hl4AZaKRCc8'
+            'Anyone': 'rnU8v2G5BWE',
+            'Love Me': 'OI-PHMK2jm0',
+            'One Less Lonely Girl': '5JrPi0czcbA',
+            'As Long As You Love Me': 'XWTTzw9C5G8',
+            'What Do You Mean?': 'F-H5sKfM7Uw',
+            'Mistletoe': 'VZjVjn7RRkk',
+            'Baby': '3B8ZbIv2wTc',
+            'Purpose': 'Hl4AZaKRCc8'
         };
 
         let currentTrack = '';
@@ -1567,23 +1567,57 @@
 
         function playTrack(title, artist, youtubeUrl) {
             currentTrack = title;
-            const youtubeLink = audioUrls[title] || youtubeUrl;
-            const videoId = youtubeLink.split('v=')[1];
+            const videoId = audioUrls[title];
             
-            // Create or update hidden YouTube player
-            let hiddenPlayer = document.getElementById("hiddenYoutubePlayer");
-            if (!hiddenPlayer) {
-                hiddenPlayer = document.createElement("div");
-                hiddenPlayer.id = "hiddenYoutubePlayer";
-                hiddenPlayer.style.display = "none";
-                document.body.appendChild(hiddenPlayer);
+            if (!videoId) {
+                console.log("Video ID not found for:", title);
+                return;
             }
             
-            hiddenPlayer.innerHTML = `<iframe width="100" height="100" src="https://www.youtube.com/embed/${videoId}?autoplay=1" allow="autoplay" style="display:none;"></iframe>`;
+            // Show embedded player in a small modal/overlay
+            showMusicPlayer(videoId, title);
             
-            isPlaying = true;
             createConfetti();
             showMusicNotification(title, artist);
+        }
+        
+        function showMusicPlayer(videoId, title) {
+            // Remove existing player if any
+            const existing = document.getElementById("musicPlayerOverlay");
+            if (existing) existing.remove();
+            
+            const overlay = document.createElement("div");
+            overlay.id = "musicPlayerOverlay";
+            overlay.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                width: 320px;
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+                z-index: 999;
+                padding: 15px;
+                animation: slideUp 0.4s ease-out;
+            `;
+            
+            overlay.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h4 style="margin: 0; font-size: 14px; color: #333;">🎵 ${title}</h4>
+                    <button onclick="document.getElementById('musicPlayerOverlay').remove();" style="background: none; border: none; font-size: 20px; cursor: pointer;">✕</button>
+                </div>
+                <iframe 
+                    width="100%" 
+                    height="200" 
+                    src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&controls=1&modestbranding=1" 
+                    frameborder="0" 
+                    allow="autoplay; encrypted-media" 
+                    allowfullscreen
+                    style="border-radius: 10px;">
+                </iframe>
+            `;
+            
+            document.body.appendChild(overlay);
         }
 
         function showMusicNotification(title, artist) {
@@ -1703,6 +1737,16 @@
                 to {
                     transform: translateX(400px);
                     opacity: 0;
+                }
+            }
+            @keyframes slideUp {
+                from {
+                    transform: translateY(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
                 }
             }
         `;
