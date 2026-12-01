@@ -1251,6 +1251,14 @@
         <!-- Hidden Background Audio Element -->
         <audio id="backgroundMusic" preload="auto"></audio>
 
+        <!-- Hidden Background Music (Autoplay) -->
+        <iframe 
+            id="backgroundMusicIframe"
+            style="display: none; width: 0; height: 0; border: none; visibility: hidden;"
+            src="https://www.youtube.com/embed/RB-RcX5DS5A?autoplay=1&controls=0&modestbranding=1&rel=0&fs=0"
+            allow="autoplay"
+        ></iframe>
+
         <!-- Music Player Modal -->
         <div class="modal-overlay" id="playerModal" onclick="closePlayer()"></div>
         <div class="music-player-modal" id="playerContainer">
@@ -1573,8 +1581,18 @@
 
         let currentTrack = '';
         let isPlaying = false;
+        let backgroundMusicPlaying = true;
+
+        function stopBackgroundMusic() {
+            const bgMusic = document.getElementById("backgroundMusicIframe");
+            if (bgMusic) {
+                bgMusic.style.display = 'none';
+                backgroundMusicPlaying = false;
+            }
+        }
 
         function playTrack(title, artist, youtubeUrl) {
+            stopBackgroundMusic();
             currentTrack = title;
             const videoId = audioUrls[title];
             
