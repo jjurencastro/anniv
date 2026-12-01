@@ -1375,16 +1375,13 @@
         <!-- Hidden Background Audio Element -->
         <audio id="backgroundMusic" preload="auto"></audio>
 
-        <!-- Background Music Player (Side) -->
-        <div id="sidePlayerContainer" class="side-player-container">
-            <div class="side-player-header">
-                <h3 class="side-player-title">🎵 Background Music</h3>
-                <button class="close-side-player" onclick="closeSidePlayer()">✕</button>
-            </div>
+        <!-- Background Music Player (Hidden but Playing) -->
+        <div id="sidePlayerContainer" class="side-player-container" style="display: none; width: 1px; height: 1px; border: none; padding: 0; visibility: hidden;">
             <iframe 
                 id="backgroundMusicIframe"
                 class="side-player-iframe"
-                src="https://www.youtube.com/embed/SPUJIbXN0WY?autoplay=0&controls=1&modestbranding=1&rel=0&fs=0&playsinline=1"
+                style="width: 1px; height: 1px; border: none;"
+                src="https://www.youtube.com/embed/SPUJIbXN0WY?autoplay=1&controls=0&modestbranding=1&rel=0&fs=0&playsinline=1"
                 allow="autoplay; encrypted-media"
                 loading="lazy"
             ></iframe>
@@ -1720,27 +1717,24 @@
         let backgroundMusicPlaying = false;
 
         function playBackgroundMusic() {
-            const sidePlayer = document.getElementById("sidePlayerContainer");
-            if (sidePlayer && !backgroundMusicPlaying) {
-                sidePlayer.classList.add('active');
+            const bgFrame = document.getElementById("backgroundMusicIframe");
+            if (bgFrame && !backgroundMusicPlaying) {
+                // Reload iframe to trigger autoplay
+                bgFrame.src = bgFrame.src.split('?')[0] + '?autoplay=1&controls=0&modestbranding=1&rel=0&fs=0&playsinline=1';
                 backgroundMusicPlaying = true;
             }
         }
 
         function stopBackgroundMusic() {
-            const sidePlayer = document.getElementById("sidePlayerContainer");
-            if (sidePlayer) {
-                sidePlayer.classList.remove('active');
+            const bgFrame = document.getElementById("backgroundMusicIframe");
+            if (bgFrame) {
+                bgFrame.src = bgFrame.src.split('?')[0] + '?autoplay=0&controls=0&modestbranding=1&rel=0&fs=0&playsinline=1';
                 backgroundMusicPlaying = false;
             }
         }
 
         function closeSidePlayer() {
-            const sidePlayer = document.getElementById("sidePlayerContainer");
-            if (sidePlayer) {
-                sidePlayer.classList.remove('active');
-                backgroundMusicPlaying = false;
-            }
+            stopBackgroundMusic();
         }
 
         function playTrack(title, artist, youtubeUrl) {
