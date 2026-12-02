@@ -916,46 +916,109 @@
 
         .letter-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            inset: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 3000;
-            animation: fadeIn 0.5s ease-out;
+            transition: opacity 0.8s ease;
         }
 
-        .letter-container {
-            background: white;
-            border-radius: 15px;
-            padding: 40px;
-            max-width: 500px;
-            width: 90%;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        .letter-overlay.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .envelope-scene {
             text-align: center;
-            animation: scaleIn 0.6s ease-out;
         }
 
-        .letter-icon {
-            font-size: 4em;
-            margin-bottom: 20px;
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 210px;
+            margin: 60px auto 30px;
+            cursor: pointer;
         }
 
-        .letter-text {
-            font-size: 1.3em;
+        .envelope-back,
+        .envelope-front,
+        .envelope-flap {
+            position: absolute;
+            left: 0;
+            width: 100%;
+        }
+
+        .envelope-back {
+            top: 0;
+            height: 100%;
+            background: #f3e1ff;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .letter-paper {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            top: 20px;
+            height: 180px;
+            background: white;
+            border-radius: 4px;
+            padding: 18px 20px;
+            text-align: left;
+            color: #333;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 1s ease 0.6s;
+            z-index: 2;
+        }
+
+        .letter-paper h3 {
             color: #764ba2;
-            font-weight: bold;
-            margin-bottom: 30px;
             font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .letter-paper p {
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .envelope-front {
+            top: 0;
+            height: 100%;
+            background: linear-gradient(135deg, #fdf2ff 0%, #f0e5ff 100%);
+            border-radius: 8px;
+            clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+            z-index: 3;
+        }
+
+        .envelope-flap {
+            top: 0;
+            height: 50%;
+            background: #e2c8f5;
+            border-radius: 8px 8px 0 0;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.7s ease, z-index 0s 0.35s;
+            z-index: 4;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope.open .letter-paper {
+            transform: translateY(-140px);
         }
 
         .letter-subtext {
             font-size: 1em;
-            color: #666;
+            color: white;
             margin-bottom: 30px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
         }
 
         .open-letter-btn {
@@ -1060,10 +1123,18 @@
 <body>
     <!-- Letter Overlay -->
     <div id="letterOverlay" class="letter-overlay">
-        <div class="letter-container">
-            <div class="letter-icon">💌</div>
-            <div class="letter-text">A Letter From My Heart</div>
-            <div class="letter-subtext">Click to open and start the celebration with our song 🎵</div>
+        <div class="envelope-scene">
+            <div class="envelope" id="envelope" onclick="openLetter()">
+                <div class="envelope-back"></div>
+                <div class="letter-paper">
+                    <h3>A Letter From My Heart</h3>
+                    <p>Dear Mahal,</p>
+                    <p>Happy 2nd Anniversary. Let's start our celebration with our song 🎵</p>
+                </div>
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+            </div>
+            <div class="letter-subtext">Tap the envelope to open it 💌</div>
             <button class="open-letter-btn" onclick="openLetter()">Open Letter ❤️</button>
         </div>
     </div>
@@ -1441,9 +1512,15 @@
         let selectedAnswer = null;
         let answeredQuestions = new Set();
 
+        let letterOpened = false;
+
         function openLetter() {
-            document.getElementById("letterOverlay").style.display = 'none';
+            if (letterOpened) return;
+            letterOpened = true;
+            document.getElementById("envelope").classList.add("open");
             playBackgroundMusic();
+            setTimeout(() => document.getElementById("letterOverlay").classList.add("fade-out"), 2000);
+            setTimeout(() => document.getElementById("letterOverlay").style.display = 'none', 2800);
         }
 
         function displayQuestion() {
