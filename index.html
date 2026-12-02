@@ -1376,14 +1376,13 @@
         <audio id="backgroundMusic" preload="auto"></audio>
 
         <!-- Background Music Player (Hidden but Playing) -->
-        <div id="sidePlayerContainer" class="side-player-container" style="display: none; width: 1px; height: 1px; border: none; padding: 0; visibility: hidden;">
+        <div id="sidePlayerContainer" class="side-player-container" style="position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden;">
             <iframe 
                 id="backgroundMusicIframe"
                 class="side-player-iframe"
                 style="width: 1px; height: 1px; border: none;"
                 src="https://www.youtube.com/embed/SPUJIbXN0WY?autoplay=1&controls=0&modestbranding=1&rel=0&fs=0&playsinline=1"
                 allow="autoplay; encrypted-media"
-                loading="lazy"
             ></iframe>
         </div>
 
