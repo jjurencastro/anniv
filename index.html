@@ -1021,23 +1021,6 @@
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
         }
 
-        .open-letter-btn {
-            background: linear-gradient(135deg, #667eea 0%, #f093fb 100%);
-            color: white;
-            border: none;
-            padding: 15px 50px;
-            font-size: 1.1em;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: bold;
-        }
-
-        .open-letter-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 20px rgba(240, 147, 251, 0.4);
-        }
-
         .side-player-container {
             position: fixed;
             bottom: 20px;
@@ -1135,7 +1118,6 @@
                 <div class="envelope-flap"></div>
             </div>
             <div class="letter-subtext">Tap the envelope to open it 💌</div>
-            <button class="open-letter-btn" onclick="openLetter()">Open Letter ❤️</button>
         </div>
     </div>
 
@@ -1519,8 +1501,8 @@
             letterOpened = true;
             document.getElementById("envelope").classList.add("open");
             playBackgroundMusic();
-            setTimeout(() => document.getElementById("letterOverlay").classList.add("fade-out"), 2000);
-            setTimeout(() => document.getElementById("letterOverlay").style.display = 'none', 2800);
+            setTimeout(() => document.getElementById("letterOverlay").classList.add("fade-out"), 5000);
+            setTimeout(() => document.getElementById("letterOverlay").style.display = 'none', 5800);
         }
 
         function displayQuestion() {
