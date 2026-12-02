@@ -591,7 +591,6 @@
             background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(240, 147, 251, 0.08) 100%);
             border-left: 4px solid #f093fb;
             border-radius: 8px;
-            cursor: pointer;
             transition: all 0.3s ease;
             display: flex;
             justify-content: space-between;
@@ -1141,7 +1140,7 @@
             </p>
 
             <div class="quiz-container">
-                <div class="quiz-progress">Question <span id="currentQuestionNum">1</span> of 3</div>
+                <div class="quiz-progress">Question <span id="currentQuestionNum">1</span> of 4</div>
 
                 <div id="quizContent">
                     <!-- Questions will be inserted here by JavaScript -->
@@ -1267,9 +1266,9 @@
                 <div class="playlist-container">
                     <div class="playlist-header">
                         <h3>🎤 Justin Bieber Vibes</h3>
-                        <p>Click to play your favorite Bieber songs! 🎧</p>
+                        <p>Tap ▶ to play your favorite Bieber songs! 🎧</p>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('Anyone', 'Justin Bieber', 'https://www.youtube.com/watch?v=rnU8v2G5BWE')">
+                    <div class="playlist-track">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">💑</span>
                             <div class="track-info">
@@ -1277,9 +1276,9 @@
                                 <div class="track-artist">Justin Bieber</div>
                             </div>
                         </div>
-                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                        <button class="play-btn" onclick="playTrack('Anyone', 'Justin Bieber', 'https://www.youtube.com/watch?v=rnU8v2G5BWE')">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('Love Me', 'Justin Bieber', 'https://www.youtube.com/watch?v=OI-PHMK2jm0')">
+                    <div class="playlist-track">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">💕</span>
                             <div class="track-info">
@@ -1287,9 +1286,9 @@
                                 <div class="track-artist">Justin Bieber</div>
                             </div>
                         </div>
-                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                        <button class="play-btn" onclick="playTrack('Love Me', 'Justin Bieber', 'https://www.youtube.com/watch?v=OI-PHMK2jm0')">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('One Less Lonely Girl', 'Justin Bieber', 'https://www.youtube.com/watch?v=5JrPi0czcbA')">
+                    <div class="playlist-track">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">👰‍♀️</span>
                             <div class="track-info">
@@ -1297,9 +1296,9 @@
                                 <div class="track-artist">Justin Bieber</div>
                             </div>
                         </div>
-                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                        <button class="play-btn" onclick="playTrack('One Less Lonely Girl', 'Justin Bieber', 'https://www.youtube.com/watch?v=5JrPi0czcbA')">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('As Long As You Love Me', 'Justin Bieber', 'https://www.youtube.com/watch?v=XWTTzw9C5G8')">
+                    <div class="playlist-track">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">❤️</span>
                             <div class="track-info">
@@ -1307,9 +1306,9 @@
                                 <div class="track-artist">Justin Bieber</div>
                             </div>
                         </div>
-                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                        <button class="play-btn" onclick="playTrack('As Long As You Love Me', 'Justin Bieber', 'https://www.youtube.com/watch?v=XWTTzw9C5G8')">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('What Do You Mean?', 'Justin Bieber', 'https://www.youtube.com/watch?v=F-H5sKfM7Uw')">
+                    <div class="playlist-track">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">🤔</span>
                             <div class="track-info">
@@ -1317,9 +1316,9 @@
                                 <div class="track-artist">Justin Bieber</div>
                             </div>
                         </div>
-                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                        <button class="play-btn" onclick="playTrack('What Do You Mean?', 'Justin Bieber', 'https://www.youtube.com/watch?v=F-H5sKfM7Uw')">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('Mistletoe', 'Justin Bieber', 'https://www.youtube.com/watch?v=VZjVjn7RRkk')">
+                    <div class="playlist-track">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">🎄</span>
                             <div class="track-info">
@@ -1327,9 +1326,9 @@
                                 <div class="track-artist">Justin Bieber</div>
                             </div>
                         </div>
-                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                        <button class="play-btn" onclick="playTrack('Mistletoe', 'Justin Bieber', 'https://www.youtube.com/watch?v=VZjVjn7RRkk')">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('Baby', 'Justin Bieber', 'https://www.youtube.com/watch?v=3B8ZbIv2wTc')">
+                    <div class="playlist-track">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">👶</span>
                             <div class="track-info">
@@ -1337,9 +1336,9 @@
                                 <div class="track-artist">Justin Bieber</div>
                             </div>
                         </div>
-                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                        <button class="play-btn" onclick="playTrack('Baby', 'Justin Bieber', 'https://www.youtube.com/watch?v=3B8ZbIv2wTc')">▶</button>
                     </div>
-                    <div class="playlist-track" onclick="playTrack('Purpose', 'Justin Bieber', 'https://www.youtube.com/watch?v=Hl4AZaKRCc8')">
+                    <div class="playlist-track">
                         <div style="display: flex; align-items: center; flex-grow: 1;">
                             <span class="track-emoji">✨</span>
                             <div class="track-info">
@@ -1347,7 +1346,7 @@
                                 <div class="track-artist">Justin Bieber</div>
                             </div>
                         </div>
-                        <button class="play-btn" onclick="event.stopPropagation()">▶</button>
+                        <button class="play-btn" onclick="playTrack('Purpose', 'Justin Bieber', 'https://www.youtube.com/watch?v=Hl4AZaKRCc8')">▶</button>
                     </div>
                 </div>
             </div>
@@ -1476,6 +1475,11 @@
             {
                 question: "When did we start our love story?",
                 options: ["March 13, 2016", "March 13, 2017", "March 13, 2018", "March 13, 2015"],
+                correct: 1
+            },
+            {
+                question: "In what year was Madi born?",
+                options: ["2014", "2016", "2018", "2020"],
                 correct: 1
             },
             {
