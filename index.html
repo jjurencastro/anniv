@@ -1549,8 +1549,10 @@
             setTimeout(() => {
                 document.getElementById("letterOverlay").style.display = 'none';
                 document.getElementById("anniversaryBurst").classList.remove("hidden");
-                createMultiConfetti();
-                setTimeout(() => document.getElementById("anniversaryBurst").classList.add("hidden"), 3500);
+                setTimeout(() => {
+                    document.getElementById("anniversaryBurst").classList.add("hidden");
+                    createMultiConfetti();
+                }, 3500);
             }, 5000);
         }
 
